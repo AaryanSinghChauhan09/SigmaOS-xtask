@@ -477,18 +477,18 @@ mod tests {
     fn test_push_newc_basic() {
         let mut buf = Vec::new();
         push_newc(&mut buf, "test.txt", b"hello", 0o644);
-        
+
         // Check magic
         assert_eq!(&buf[0..6], b"070701");
-        
+
         // Check namesize is at offset 94 (after magic + 11 fields of 8 bytes each)
         let namesize_offset = 6 + (11 * 8);
         let namesize_str = std::str::from_utf8(&buf[namesize_offset..namesize_offset + 8]).unwrap();
         assert_eq!(namesize_str, "00000009"); // "test.txt" is 8 chars + null = 9
-        
+
         // Check filename appears in buffer
         assert!(buf.windows(8).any(|w| w == b"test.txt"));
-        
+
         // Check data appears
         assert!(buf.windows(5).any(|w| w == b"hello"));
     }
@@ -506,10 +506,10 @@ mod tests {
         let mut buf = Vec::new();
         push_newc(&mut buf, "file", b"data", 0o644);
         push_newc_trailer(&mut buf);
-        
+
         // Should end with TRAILER!!! entry
         assert!(buf.windows(10).any(|w| w == b"TRAILER!!!"));
-        
+
         // Should be 512-byte aligned
         assert_eq!(buf.len() % 512, 0, "Archive should be 512-byte aligned");
     }
@@ -519,7 +519,7 @@ mod tests {
         let kernel = PathBuf::from("/path/to/kernel.elf");
         let initramfs = PathBuf::from("/path/to/initramfs.cpio");
         let args = qemu_args(&kernel, &initramfs, 1024);
-        
+
         assert!(args.contains(&"q35".to_string()));
         assert!(args.contains(&"1024M".to_string()));
         assert!(args.contains(&"/path/to/kernel.elf".to_string()));
