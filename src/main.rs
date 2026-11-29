@@ -543,4 +543,72 @@ mod tests {
         let r = root(&cli_root);
         assert_eq!(r, PathBuf::from("/custom/root"));
     }
+
+    #[test]
+    fn test_hex8_usize_boundaries() {
+        assert_eq!(hex8_usize(1), *b"00000001");
+        assert_eq!(hex8_usize(0xdeadbeef), *b"deadbeef");
+        // Values fitting in u32 stay 8 chars
+        assert_eq!(hex8_usize(u32::MAX as usize), *b"ffffffff");
+    }
+
+    #[test]
+    fn test_push_newc_empty_data() {
+        let mut buf = Vec::new();
+        push_newc(&mut buf, "empty", &[], 0o644);
+        // Header + name(6) padded to 4 = 114 -> pad to 116? header 110 + "empty\0"=6 -> 116 (already mult of 4)
+        assert_eq!(buf.len() % 4, 0);
+        // filesz field (offset 6 + 6*8 = 54) should be "00000000"
+        let fsz = std::str::from_utf8(&buf[54..62]).unwrap();
+        assert_eq!(fsz, "00000000");
+    }
+
+    #[test]
+    fn test_push_newc_mode_field() {
+        let mut buf = Vec::new();
+        push_newc(&mut buf, "x", b"y", 0o755);
+        // mode is 2nd field: offset 6 + 8 = 14
+        let mode = std::str::from_utf8(&buf[14..22]).unwrap();
+        assert_eq!(mode, "000001ed"); // 0o755 = 493 = 0x1ed
+    }
+
+    #[test]
+    fn test_push_newc_ino_field() {
+        let mut buf = Vec::new();
+        push_newc_ino(&mut buf, "f", b"d", 0o644, 42);
+        // ino is 1st field: offset 6
+        let ino = std::str::from_utf8(&buf[6..14]).unwrap();
+        assert_eq!(ino, "0000002a"); // 42 = 0x2a
+    }
+
+    #[test]
+    fn test_push_newc_multiple_entries() {
+        let mut buf = Vec::new();
+        push_newc(&mut buf, "a", b"1", 0o644);
+        let after_first = buf.len();
+        push_newc(&mut buf, "bb", b"22", 0o600);
+        assert!(buf.len() > after_first);
+        assert_eq!(buf.len() % 4, 0);
+        // Both names present
+        assert!(buf.windows(1).any(|w| w == b"a"));
+        assert!(buf.windows(2).any(|w| w == b"bb"));
+    }
+
+    #[test]
+    fn test_trailer_only_archive_aligned() {
+        let mut buf = Vec::new();
+        push_newc_trailer(&mut buf);
+        assert_eq!(buf.len() % 512, 0);
+        assert!(buf.windows(10).any(|w| w == b"TRAILER!!!"));
+    }
+
+    #[test]
+    fn test_qemu_args_mem_formats() {
+        let k = PathBuf::from("k");
+        let i = PathBuf::from("i");
+        for (mem, expect) in [(512u32, "512M"), (2048, "2048M"), (4096, "4096M")] {
+            let args = qemu_args(&k, &i, mem);
+            assert!(args.contains(&expect.to_string()), "mem {}", mem);
+        }
+    }
 }
