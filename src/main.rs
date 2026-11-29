@@ -461,3 +461,86 @@ fn dispatch(cli: Cli, r: &Path) -> Result<(), String> {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_hex8_usize() {
+        assert_eq!(hex8_usize(0), *b"00000000");
+        assert_eq!(hex8_usize(255), *b"000000ff");
+        assert_eq!(hex8_usize(4096), *b"00001000");
+    }
+
+    #[test]
+    fn test_push_newc_basic() {
+        let mut buf = Vec::new();
+        push_newc(&mut buf, "test.txt", b"hello", 0o644);
+        
+        // Check magic
+        assert_eq!(&buf[0..6], b"070701");
+        
+        // Check namesize is at offset 94 (after magic + 11 fields of 8 bytes each)
+        let namesize_offset = 6 + (11 * 8);
+        let namesize_str = std::str::from_utf8(&buf[namesize_offset..namesize_offset + 8]).unwrap();
+        assert_eq!(namesize_str, "00000009"); // "test.txt" is 8 chars + null = 9
+        
+        // Check filename appears in buffer
+        assert!(buf.windows(8).any(|w| w == b"test.txt"));
+        
+        // Check data appears
+        assert!(buf.windows(5).any(|w| w == b"hello"));
+    }
+
+    #[test]
+    fn test_push_newc_alignment() {
+        let mut buf = Vec::new();
+        push_newc(&mut buf, "a", b"x", 0o644);
+        let len1 = buf.len();
+        assert_eq!(len1 % 4, 0, "Buffer length should be 4-byte aligned");
+    }
+
+    #[test]
+    fn test_push_newc_trailer() {
+        let mut buf = Vec::new();
+        push_newc(&mut buf, "file", b"data", 0o644);
+        push_newc_trailer(&mut buf);
+        
+        // Should end with TRAILER!!! entry
+        assert!(buf.windows(10).any(|w| w == b"TRAILER!!!"));
+        
+        // Should be 512-byte aligned
+        assert_eq!(buf.len() % 512, 0, "Archive should be 512-byte aligned");
+    }
+
+    #[test]
+    fn test_qemu_args() {
+        let kernel = PathBuf::from("/path/to/kernel.elf");
+        let initramfs = PathBuf::from("/path/to/initramfs.cpio");
+        let args = qemu_args(&kernel, &initramfs, 1024);
+        
+        assert!(args.contains(&"q35".to_string()));
+        assert!(args.contains(&"1024M".to_string()));
+        assert!(args.contains(&"/path/to/kernel.elf".to_string()));
+        assert!(args.contains(&"/path/to/initramfs.cpio".to_string()));
+        assert!(args.contains(&"stdio".to_string()));
+        assert!(args.contains(&"none".to_string()));
+        assert!(args.contains(&"-no-reboot".to_string()));
+    }
+
+    #[test]
+    fn test_repo_path() {
+        let root = PathBuf::from("/sigmaos");
+        let kdir = repo(&root, "sigma-kernel");
+        assert_eq!(kdir, PathBuf::from("/sigmaos/SigmaOS-sigma-kernel"));
+    }
+
+    #[test]
+    fn test_root_resolution() {
+        // Test that root() handles different scenarios
+        let cli_root = Some(PathBuf::from("/custom/root"));
+        let r = root(&cli_root);
+        assert_eq!(r, PathBuf::from("/custom/root"));
+    }
+}
