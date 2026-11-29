@@ -1,11 +1,28 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
 [component]
 name = "sigmaos-xtask"
+kind = "tool"
 version = "0.1.0"
-description = "Build runner and QEMU orchestrator for SigmaOS kernel and userspace"
+format = "source"
+id = "sigmaos-xtask"
 license = "GPL-3.0-or-later"
+description = "Build runner and QEMU orchestrator for SigmaOS kernel and userspace"
 
-[dependencies]
-sigmaos-sigma-kernel = "0.1"
-sigmaos-sigma-bootloader = "0.1"
-sigmaos-initramfs = "0.1"
-sigmaos-ISO = "0.1"
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["build_orchestrator", "qemu_runner"]
+depends_on = ["sigmaos-sigma-kernel", "sigmaos-sigma-bootloader", "sigmaos-initramfs"]
+
+[maturity]
+status = "Stable"
+test_evidence = "7 unit tests for cpio writer and QEMU args"
+next_milestone = "Integration with CI/CD pipeline"
+
+# ---
