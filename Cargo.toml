@@ -1,20 +1,15 @@
 [package]
-name = "sigmaos-xtask"
+name = "sigmaos_xtask"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS xtask — kernel/userspace build runner and QEMU orchestrator"
-
-[[bin]]
-name = "xtask"
-path = "src/main.rs"
+description = "SigmaOS component: xtask"
 
 [dependencies]
-clap = { version = "4", features = ["derive"] }
-thiserror = "2"
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-toml = "0.8"
-env_logger = "0.11"
-log = "0.4"
-directories = "6"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+dirs = "5.0"
+
+[[bin]]
+name = "sigmaos-xtask"
+path = "src/main.rs"
