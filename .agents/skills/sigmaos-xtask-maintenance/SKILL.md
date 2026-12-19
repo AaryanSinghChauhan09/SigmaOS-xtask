@@ -1,6 +1,6 @@
 ---
 name: sigmaos-xtask-maintenance
-description: Maintain SigmaOS-xtask (sigmaos): Build runner and QEMU orchestrator for SigmaOS kernel and userspace
+description: "Maintain SigmaOS-xtask (sigmaos): Build runner and QEMU orchestrator for SigmaOS kernel and userspace"
 ---
 
 # SigmaOS-xtask Maintenance & Parity Skill
