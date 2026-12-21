@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-xtask` code, tests, manifests, or doc
 | **Category** | Utilities |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "build_orchestrator", "qemu_runner" |
 | **Depends on** | "sigmaos-sigma-kernel", "sigmaos-sigma-bootloader", "sigmaos-initramfs" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Stable
+- **Test Evidence:** 7 unit tests for cpio writer and QEMU args
+- **Next Milestone:** Integration with CI/CD pipeline
+- **CI Workflows:** rust-validation.yml
+- **Git State:** `main` @ ac77cbf; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
