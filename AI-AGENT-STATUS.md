@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-xtask
 - **Description:** Build runner and QEMU orchestrator for SigmaOS kernel and userspace
-- **Implementation:** Rust crate — 2 source file(s), ~432 LOC
+- **Implementation:** Rust — 2 source file(s), ~432 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
