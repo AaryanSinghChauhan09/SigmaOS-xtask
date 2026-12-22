@@ -8,7 +8,7 @@ SigmaOS-xtask is a SigmaOS component. **Kind:** tool · **Category:** sigmaos
 
 **Provides:** `build_orchestrator`, `qemu_runner`
 
-**Depends on:** `sigmaos-sigma-kernel` `sigmaos-sigma-bootloader` `sigmaos-initramfs`
+**Depends on:** `SigmaOS-sigma-kernel` `SigmaOS-initramfs`
 
 **License:** GPL-3.0-or-later · **Maturity:** Stable
 
