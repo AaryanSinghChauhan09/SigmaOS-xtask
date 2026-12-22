@@ -6,7 +6,7 @@ Build runner and QEMU orchestrator for SigmaOS kernel and userspace
 
 SigmaOS-xtask is a SigmaOS component. **Kind:** tool · **Category:** sigmaos
 
-**Provides:** `build_orchestrator` `qemu_runner`
+**Provides:** `build_orchestrator`, `qemu_runner`
 
 **Depends on:** `sigmaos-sigma-kernel` `sigmaos-sigma-bootloader` `sigmaos-initramfs`
 
