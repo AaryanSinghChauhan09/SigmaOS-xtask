@@ -6,7 +6,7 @@
 - **Implementation:** Rust crate — 2 source file(s), ~432 non-empty LOC
 - **Tests:** none detected
 - **Provides:** `build_orchestrator`, `qemu_runner`
-- **Depends on:** `sigmaos-sigma-kernel`, `sigmaos-sigma-bootloader`, `sigmaos-initramfs`
+- **Depends on:** `SigmaOS-sigma-kernel`, `SigmaOS-initramfs`
 
 ## Next milestone
 
@@ -60,5 +60,5 @@ rather than hand-editing._
 ## Depends on
 
 - [SigmaOS-sigma-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-kernel) — declared dependency
-- [SigmaOS-sigma-bootloader](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-bootloader) — declared dependency
 - [SigmaOS-initramfs](https://github.com/AaryanSinghChauhan09/SigmaOS-initramfs) — declared dependency
+

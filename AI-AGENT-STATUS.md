@@ -21,7 +21,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** build_orchestrator, qemu_runner
-- **Depends on:** sigmaos-sigma-kernel, sigmaos-sigma-bootloader, sigmaos-initramfs
+- **Depends on:** SigmaOS-sigma-kernel, SigmaOS-initramfs
 
 ## What's next
 
