@@ -61,4 +61,3 @@ rather than hand-editing._
 
 - [SigmaOS-sigma-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-kernel) — declared dependency
 - [SigmaOS-initramfs](https://github.com/AaryanSinghChauhan09/SigmaOS-initramfs) — declared dependency
-
