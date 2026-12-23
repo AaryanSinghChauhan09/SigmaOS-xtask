@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-xtask"
+name = "SigmaOS-xtask"
 kind = "tool"
 version = "0.1.0"
 format = "source"
