@@ -4,7 +4,7 @@
 - **Kind:** tool
 - **Language:** Rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 2 source file(s), ~432 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `build_orchestrator`, `qemu_runner`
 - **Depends on:** `SigmaOS-sigma-kernel`, `SigmaOS-initramfs`
 
