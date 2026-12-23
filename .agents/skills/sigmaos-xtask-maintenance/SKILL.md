@@ -21,7 +21,7 @@ Use this skill whenever modifying `SigmaOS-xtask` code, tests, manifests, or doc
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "build_orchestrator", "qemu_runner" |
-| **Depends on** | "sigmaos-sigma-kernel", "sigmaos-sigma-bootloader", "sigmaos-initramfs" |
+| **Depends on** | "SigmaOS-sigma-kernel", "SigmaOS-initramfs" |
 
 ## 2. Current Status
 
