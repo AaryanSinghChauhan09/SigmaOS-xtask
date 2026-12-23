@@ -8,6 +8,7 @@ kind = "tool"
 version = "0.1.0"
 format = "source"
 id = "sigmaos-xtask"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "Build runner and QEMU orchestrator for SigmaOS kernel and userspace"
 
